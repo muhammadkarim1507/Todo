@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Task Detail</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.box {
+    width: 450px;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    transition: 0.3s;
+}
+
+.box:hover {
+    transform: translateY(-3px);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.content {
+    background: #f7f7f7;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    color: #444;
+}
+
+.status {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.done {
+    color: #2ecc71;
+}
+
+.not-done {
+    color: #e74c3c;
+}
+
+.time {
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #27ae60;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #219150;
+}
+
+.back {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    text-decoration: none;
+    color: #555;
+    transition: 0.2s;
+}
+
+.back:hover {
+    color: black;
+}
+</style>
+
+</head>
+<body>
+
+<div class="box">
+
+    <h2>{{ task.title }}</h2>
+
+    <div class="content">
+        {{ task.content }}
+    </div>
+
+    <p class="status">
+        {% if task.is_completed %}
+            <span class="done">✔ Completed</span>
+        {% else %}
+            <span class="not-done">✖ Not Completed</span>
+        {% endif %}
+    </p>
+
+    <p class="time">
+        Created: {{ task.created_at }}
+    </p>
+
+    {% if not task.is_completed %}
+    <form method="post" action="{% url 'complete' task.pk %}">
+        {% csrf_token %}
+        <button type="submit">Mark as Completed</button>
+    </form>
+    {% else %}
+    <p style="text-align:center; color:#2ecc71; font-weight:bold;">
+        🎉 Task already completed
+    </p>
+    {% endif %}
+
+    <a class="back" href="{% url 'home' %}">⬅ Back to Home</a>
+
+</div>
+
+</body>
+</html>
